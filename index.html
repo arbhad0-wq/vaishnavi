@@ -180,17 +180,6 @@
     filter: drop-shadow(0 0 60px #e8396baa);
   }
 
-  .heart-inner-photo {
-    position: absolute;
-    width: 70%;
-    height: 70%;
-    border-radius: 50%;
-    overflow: hidden;
-    clip-path: path('M 50 85 C 50 85 5 55 5 30 C 5 10 20 0 35 5 C 42 7 48 13 50 18 C 52 13 58 7 65 5 C 80 0 95 10 95 30 C 95 55 50 85 50 85 Z');
-    opacity: 0;
-    z-index: 2;
-  }
-
   /* ======= PAGE 2 - BIRTHDAY WISH ======= */
   #page-birthday {
     position: fixed;
@@ -332,14 +321,6 @@
     gap: 0.5rem;
   }
 
-  .photo-placeholder span {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    color: #e8396b44;
-    text-transform: uppercase;
-  }
-
   .love-letter-wrapper {
     max-width: 680px;
     width: 100%;
@@ -459,11 +440,6 @@
     100% { width: 120vmin; height: 120vmin; opacity: 1; }
   }
 
-  @keyframes revealPhoto {
-    0% { opacity: 0; transform: scale(0.8); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-
   @keyframes popIn {
     0% { opacity: 0; transform: scale(0.3) rotate(-5deg); }
     60% { transform: scale(1.1) rotate(2deg); }
@@ -496,24 +472,130 @@
     animation: starTwinkle ease-in-out infinite;
   }
 
-  /* Photo upload hints */
-  .upload-hint {
-    text-align: center;
-    margin-bottom: 1.5rem;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    color: #e8396b55;
-    font-size: 0.9rem;
-    letter-spacing: 0.1em;
-  }
-
-  /* Audio player hidden */
   audio { display: none; }
 
   /* Custom scrollbar */
   #page-love::-webkit-scrollbar { width: 4px; }
   #page-love::-webkit-scrollbar-track { background: transparent; }
   #page-love::-webkit-scrollbar-thumb { background: #e8396b44; border-radius: 2px; }
+
+  /* ======= MUSIC PLAYER ======= */
+  .music-player {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, #1e0a14ee, #160620ee);
+    border: 1px solid #e8396b44;
+    border-radius: 50px;
+    padding: 0.7rem 1.4rem;
+    box-shadow: 0 8px 40px #00000088, 0 0 30px #e8396b22;
+    backdrop-filter: blur(10px);
+    animation: slideUp 0.5s ease forwards;
+  }
+
+  .music-player.visible { display: flex; }
+
+  .music-play-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid #e8396b88;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rose);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .music-play-btn:hover {
+    background: #e8396b22;
+    border-color: var(--rose);
+    box-shadow: 0 0 15px #e8396b44;
+  }
+
+  .music-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .music-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    color: #d4a85388;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+
+  .music-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .music-progress {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 120px;
+    height: 3px;
+    background: #e8396b22;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .music-progress::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--rose);
+    cursor: pointer;
+    box-shadow: 0 0 6px #e8396b88;
+  }
+
+  .music-vol {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 55px;
+    height: 3px;
+    background: #e8396b22;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .music-vol::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d4a853;
+    cursor: pointer;
+  }
+
+  .music-note-icon {
+    color: #d4a853aa;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    animation: noteBob 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes noteBob {
+    from { transform: translateY(0) rotate(-5deg); }
+    to { transform: translateY(-3px) rotate(5deg); }
+  }
 
   /* Responsive */
   @media (max-width: 600px) {
@@ -530,8 +612,8 @@
 <!-- Floating petals -->
 <div class="floating-petals" id="petals"></div>
 
-<!-- Hidden audio - Birthday song via Web Audio API -->
-<audio id="birthday-audio" loop></audio>
+<!-- Background romantic music for love page -->
+<audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
 
 <!-- Confetti Canvas -->
 <canvas class="confetti-canvas" id="confetti"></canvas>
@@ -578,11 +660,7 @@
         </defs>
         <path id="heart-shape" d="M50 82 C50 82 8 52 8 28 C8 12 20 3 33 6 C40 8 46 14 50 20 C54 14 60 8 67 6 C80 3 92 12 92 28 C92 52 50 82 50 82Z" fill="url(#bhg)"/>
         <g clip-path="url(#heartClip)">
-          <image id="reveal-photo-img" x="5" y="5" width="90" height="85" preserveAspectRatio="xMidYMid slice" href="" style="display:none;"/>
-          <rect id="reveal-photo-placeholder" x="5" y="5" width="90" height="85" fill="#2d0a18" style="display:none;"/>
-          <text x="50" y="45" text-anchor="middle" font-size="8" fill="#e8396b88" font-family="Cormorant Garamond, serif" font-style="italic" id="reveal-placeholder-text" style="display:none;">
-            Add Her Photo
-          </text>
+          <image id="reveal-photo-img" x="5" y="5" width="90" height="85" preserveAspectRatio="xMidYMid slice" href="photo6.jpeg"/>
         </g>
         <path d="M50 75 C50 75 14 50 14 29 C14 16 24 9 35 12 C41 14 47 20 50 26 C53 20 59 14 65 12 C76 9 86 16 86 29 C86 50 50 75 50 75Z" fill="#ff6090" opacity="0.15"/>
       </svg>
@@ -616,47 +694,24 @@
     </div>
 
     <!-- PHOTOS GRID -->
-    <div class="upload-hint" id="photo-hint">
-      📸 Replace the placeholders below with her actual photos by editing the HTML
-    </div>
-
     <div class="photos-section">
-      <!-- Photo slots - replace href with actual image paths or base64 -->
       <div class="photo-frame" id="pf1">
-        <div class="photo-placeholder">
-          🌸
-          <span>Photo 1</span>
-        </div>
+        <img src="photo1.jpeg" alt="My Love" />
       </div>
       <div class="photo-frame" id="pf2" style="transform:rotate(1deg) translateY(8px)">
-        <div class="photo-placeholder">
-          💕
-          <span>Photo 2</span>
-        </div>
+        <img src="photo2.jpeg" alt="My Love" />
       </div>
       <div class="photo-frame" id="pf3">
-        <div class="photo-placeholder">
-          ✨
-          <span>Photo 3</span>
-        </div>
+        <img src="photo3.jpeg" alt="My Love" />
       </div>
       <div class="photo-frame" id="pf4" style="transform:rotate(-0.5deg) translateY(-5px)">
-        <div class="photo-placeholder">
-          🌹
-          <span>Photo 4</span>
-        </div>
+        <img src="photo4.jpeg" alt="My Love" />
       </div>
       <div class="photo-frame" id="pf5">
-        <div class="photo-placeholder">
-          💖
-          <span>Photo 5</span>
-        </div>
+        <img src="photo5.jpeg" alt="My Love" />
       </div>
       <div class="photo-frame" id="pf6" style="transform:rotate(0.8deg) translateY(4px)">
-        <div class="photo-placeholder">
-          🌺
-          <span>Photo 6</span>
-        </div>
+        <img src="photo7.jpeg" alt="My Love" />
       </div>
     </div>
 
@@ -666,32 +721,16 @@
     <div class="love-letter-wrapper">
       <div class="letter-deco-top">✦ · · · ✦ · · · ✦</div>
       <div class="love-letter" id="love-letter">
-        <div class="letter-date">February 15th, 2026</div>
+        <div class="letter-date">February 16th, 2026</div>
         
-        <div class="letter-salutation">My Dearest,</div>
+        <div class="letter-salutation">My dear vaishuu ❤️</div>
         
         <div class="letter-body">
           <p>
-            On this beautiful day that the universe chose to bless with your existence, 
-            I find myself completely overwhelmed by how lucky I am — 
-            lucky to know you, lucky to love you, and most of all, 
-            lucky to be loved by you.
+           eniku engne parayanam enu arinjooda but njn maximum try cheyam.. Actually pandu njn eniku korachu nirbhandhangal undayirunu likee njn kettan pokuna penno allel njn snehikuna pennoo like njn udeshicha kore karyangal undu pandu butt njn agrahuchathu pole onum allaa nadanathum ithrem naall eniku nerathe relationship undayirunegillum but at the end njn kore hurt ayittundu athoke kazhinjathu but ottum prethishikyathee sambhavam ahnu ee varsham thudangiyapol undayee njn agrahichathu polee oru kochine kittii athu ni ahnallo athun ninakum ariyam enikum ariyam serious ayittum njn ottum prethiachillaa ithoke nadakumo enu thudakam eniku anu anual dayku scooter ill poyathu athu ninodun paranjittundellum onudi parayanam enu undu i really loved it.. Thanks for  a beautiful moment in my life 😘😘pinee athinu shesham nadanathu ellan pettanunayirrunu pine pj edaku theeporiyil petrol ozhichu athu angottu kathichu pine njnjum onum nokillaa angne namal set ayiii. Ippo njn vallare Happy ahnu ni vanuu kazhinjittu eniku entho vallatha oru santhosham oru confidence undu pine namade adhyathe valentine's day kazhinju eniku athu ishtapettu ninte kudee kore neram time spend cheyan pattiii ni poyapollum i missed u so much 🥲🫂 soo akke oru issuee nerittu time spend cheyan pattathathu ahnu athukudi solve ayal set ahnu butt future ethallum set akum ni kude undell i hope u like u will be my life patrner and stay with me forever and love u my dear❤️😘
           </p>
           <p>
-            Every single day with you feels like a dream I never want to wake from. 
-            The way you laugh, the way your eyes light up when you're happy, 
-            the warmth of your presence — these are the things that make my world infinitely brighter. 
-            You are my sunrise and my stars all at once.
-          </p>
-          <p>
-            I want you to know that in all the ways a person can be loved — 
-            deeply, fiercely, tenderly, and with every part of who I am — 
-            that is how I love you. You deserve every beautiful thing this world has to offer, 
-            and I will spend every remaining day of my life making sure you know it.
-          </p>
-          <p>
-            Happy Birthday, my love. Today is yours — as is my heart, 
-            now and always. 🌹
+             Happy Bday My girl 😘😘😘😘😘
           </p>
         </div>
 
@@ -705,76 +744,93 @@
   </div>
 </div>
 
+<!-- ===== MUSIC PLAYER ===== -->
+<div class="music-player" id="music-player">
+  <span class="music-note-icon">♫</span>
+  <button class="music-play-btn" id="music-play-btn" onclick="toggleMusic()" title="Play / Pause">▶</button>
+  <div class="music-info">
+    <span class="music-label">♥ playing for you</span>
+    <div class="music-progress-wrap">
+      <input type="range" class="music-progress" id="music-progress" value="0" min="0" max="100" step="0.1" oninput="seekMusic(this.value)">
+      <input type="range" class="music-vol" id="music-vol" value="70" min="0" max="100" oninput="setVolume(this.value)" title="Volume">
+    </div>
+  </div>
+</div>
+
 <script>
   // ========== SETUP ==========
   
-  // Create stars
   const starsEl = document.getElementById('stars');
   for (let i = 0; i < 120; i++) {
     const s = document.createElement('div');
     s.className = 'star';
-    s.style.cssText = `
-      left:${Math.random()*100}%;
-      top:${Math.random()*100}%;
-      animation-duration:${2+Math.random()*4}s;
-      animation-delay:${Math.random()*5}s;
-      opacity:${0.2+Math.random()*0.8};
-    `;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${2+Math.random()*4}s;animation-delay:${Math.random()*5}s;opacity:${0.2+Math.random()*0.8};`;
     starsEl.appendChild(s);
   }
 
-  // Create petals
   const petalsEl = document.getElementById('petals');
   for (let i = 0; i < 20; i++) {
     const p = document.createElement('div');
     p.className = 'petal';
-    p.style.cssText = `
-      left:${Math.random()*100}%;
-      animation-duration:${8+Math.random()*12}s;
-      animation-delay:${Math.random()*15}s;
-      transform:rotate(${Math.random()*360}deg) scale(${0.5+Math.random()});
-    `;
+    p.style.cssText = `left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*15}s;transform:rotate(${Math.random()*360}deg) scale(${0.5+Math.random()});`;
     petalsEl.appendChild(p);
   }
 
-  // ========== BIRTHDAY SONG (Web Audio) ==========
-  let audioCtx;
+  // ========== AUDIO CONTEXT (unlocked on first tap) ==========
+  let audioCtx = null;
+  let bgMusicUnlocked = false;
+
+  // Pre-unlock the bg-music audio element on the very first user gesture (the heart tap)
+  function unlockAudio() {
+    const bgMusic = document.getElementById('bg-music');
+    // Calling play() then immediately pausing "unlocks" the element for future calls
+    if (!bgMusicUnlocked) {
+      bgMusicUnlocked = true;
+      bgMusic.volume = 0;
+      const unlockPromise = bgMusic.play();
+      if (unlockPromise !== undefined) {
+        unlockPromise.then(() => {
+          bgMusic.pause();
+          bgMusic.currentTime = 0;
+          bgMusic.volume = 0;
+        }).catch(() => {});
+      }
+    }
+  }
+
+  // ========== BIRTHDAY SONG (Web Audio API) ==========
   let songTimeout;
 
   function playBirthdaySong(onEnd) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    
-    // Happy Birthday melody: notes and durations
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch(e) {
+      if (onEnd) setTimeout(onEnd, 100);
+      return;
+    }
+
     const notes = [
-      // Happy birthday to you
       {f:261.63,d:0.3},{f:261.63,d:0.1},{f:293.66,d:0.4},{f:261.63,d:0.4},{f:349.23,d:0.4},{f:329.63,d:0.8},
       {f:0,d:0.2},
-      // Happy birthday to you
       {f:261.63,d:0.3},{f:261.63,d:0.1},{f:293.66,d:0.4},{f:261.63,d:0.4},{f:392.00,d:0.4},{f:349.23,d:0.8},
       {f:0,d:0.2},
-      // Happy birthday dear ...
       {f:261.63,d:0.3},{f:261.63,d:0.1},{f:523.25,d:0.4},{f:440.00,d:0.4},{f:349.23,d:0.4},{f:329.63,d:0.4},{f:293.66,d:0.8},
       {f:0,d:0.2},
-      // Happy birthday to you
       {f:466.16,d:0.3},{f:466.16,d:0.1},{f:440.00,d:0.4},{f:349.23,d:0.4},{f:392.00,d:0.4},{f:349.23,d:0.8},
     ];
 
     let time = audioCtx.currentTime + 0.1;
-    
     notes.forEach(note => {
       if (note.f > 0) {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        
         osc.type = 'sine';
         osc.frequency.setValueAtTime(note.f, time);
-        
         gain.gain.setValueAtTime(0, time);
         gain.gain.linearRampToValueAtTime(0.3, time + 0.05);
         gain.gain.exponentialRampToValueAtTime(0.001, time + note.d - 0.02);
-        
         osc.start(time);
         osc.stop(time + note.d);
       }
@@ -790,7 +846,6 @@
   const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  
   let confettiPieces = [];
   let confettiActive = false;
 
@@ -799,17 +854,12 @@
     confettiPieces = [];
     for (let i = 0; i < 150; i++) {
       confettiPieces.push({
-        x: Math.random() * canvas.width,
-        y: -20,
-        vx: (Math.random()-0.5)*4,
-        vy: 2+Math.random()*5,
-        w: 8+Math.random()*8,
-        h: 4+Math.random()*6,
-        r: Math.random()*Math.PI*2,
-        vr: (Math.random()-0.5)*0.2,
+        x: Math.random() * canvas.width, y: -20,
+        vx: (Math.random()-0.5)*4, vy: 2+Math.random()*5,
+        w: 8+Math.random()*8, h: 4+Math.random()*6,
+        r: Math.random()*Math.PI*2, vr: (Math.random()-0.5)*0.2,
         color: ['#e8396b','#d4a853','#f9d6e3','#ff85a1','#ffd700','#ff4488'][Math.floor(Math.random()*6)],
-        delay: Math.random()*2000,
-        born: performance.now()
+        delay: Math.random()*2000, born: performance.now()
       });
     }
     animateConfetti();
@@ -822,10 +872,7 @@
     confettiPieces = confettiPieces.filter(p => p.y < canvas.height + 50);
     confettiPieces.forEach(p => {
       if (now - p.born < p.delay) return;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.r += p.vr;
-      p.vy += 0.05;
+      p.x += p.vx; p.y += p.vy; p.r += p.vr; p.vy += 0.05;
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.r);
@@ -843,54 +890,37 @@
     if (revealed) return;
     revealed = true;
 
-    // Start audio
-    try { playBirthdaySong(showLovePage); } catch(e) {}
+    // *** CRITICAL: unlock bg-music on this user gesture ***
+    unlockAudio();
+
+    // Play birthday song; when it ends → show love page with music
+    try { playBirthdaySong(showLovePage); } catch(e) { setTimeout(showLovePage, 100); }
 
     const landing = document.getElementById('page-landing');
     const revealEl = document.getElementById('heart-reveal');
     const bigHeart = document.getElementById('big-heart');
 
-    // Fade out landing
     landing.style.transition = 'opacity 0.4s ease';
     landing.style.opacity = '0';
 
-    // Show reveal overlay
     setTimeout(() => {
       landing.style.display = 'none';
       revealEl.style.opacity = '1';
       revealEl.style.pointerEvents = 'none';
 
-      // Start heart from center
       bigHeart.style.width = '120px';
       bigHeart.style.height = '110px';
       bigHeart.style.transition = 'width 1.4s cubic-bezier(0.22,1,0.36,1), height 1.4s cubic-bezier(0.22,1,0.36,1)';
 
-      // Expand heart
       setTimeout(() => {
         bigHeart.style.width = '140vmax';
         bigHeart.style.height = '140vmax';
 
-        // Show photo inside heart
         setTimeout(() => {
-          const placeholder = document.getElementById('reveal-photo-placeholder');
-          const placeholderText = document.getElementById('reveal-placeholder-text');
-          placeholder.style.display = 'block';
-          placeholderText.style.display = 'block';
-          // If user has set a photo URL, show it:
-          const photoImg = document.getElementById('reveal-photo-img');
-          if (window.WIFE_PHOTO_URL) {
-            photoImg.href = window.WIFE_PHOTO_URL;
-            photoImg.style.display = 'block';
-            placeholder.style.display = 'none';
-            placeholderText.style.display = 'none';
-          }
-
-          // Show birthday page
           setTimeout(() => {
             showBirthdayPage();
             launchConfetti();
 
-            // Hide heart reveal after birthday appears
             setTimeout(() => {
               revealEl.style.transition = 'opacity 0.8s ease';
               revealEl.style.opacity = '0';
@@ -907,26 +937,17 @@
     pg.style.pointerEvents = 'auto';
     pg.style.transition = 'opacity 0.5s ease';
 
-    const hb = document.getElementById('birthday-hb');
-    const name = document.getElementById('birthday-name');
-    const tagline = document.getElementById('birthday-tagline');
-
-    setTimeout(() => {
-      hb.style.animation = 'popIn 0.7s ease forwards';
-    }, 200);
-    setTimeout(() => {
-      name.style.animation = 'slideUp 0.7s ease forwards';
-    }, 700);
-    setTimeout(() => {
-      tagline.style.animation = 'slideUp 0.7s ease forwards';
-    }, 1100);
+    setTimeout(() => { document.getElementById('birthday-hb').style.animation = 'popIn 0.7s ease forwards'; }, 200);
+    setTimeout(() => { document.getElementById('birthday-name').style.animation = 'slideUp 0.7s ease forwards'; }, 700);
+    setTimeout(() => { document.getElementById('birthday-tagline').style.animation = 'slideUp 0.7s ease forwards'; }, 1100);
   }
 
+  // ========== SHOW LOVE PAGE + START MUSIC ==========
   function showLovePage() {
-    // Fade out birthday page
     const bpage = document.getElementById('page-birthday');
     const lpage = document.getElementById('page-love');
-    
+    const bgMusic = document.getElementById('bg-music');
+
     bpage.style.transition = 'opacity 1s ease';
     bpage.style.opacity = '0';
 
@@ -935,20 +956,46 @@
       lpage.style.opacity = '1';
       lpage.style.pointerEvents = 'auto';
       lpage.style.transition = 'opacity 1.2s ease';
-      
-      // Animate photo frames in
-      const frames = document.querySelectorAll('.photo-frame');
-      frames.forEach((f, i) => {
+
+      // *** Play the background music immediately — already unlocked above ***
+      bgMusic.volume = 0;
+      bgMusic.currentTime = 0;
+
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          // Fade volume in gently
+          let vol = 0;
+          const fadeIn = setInterval(() => {
+            vol = Math.min(vol + 0.02, 0.7);
+            bgMusic.volume = vol;
+            document.getElementById('music-vol').value = Math.round(vol * 100);
+            if (vol >= 0.7) clearInterval(fadeIn);
+          }, 80);
+          document.getElementById('music-play-btn').textContent = '⏸';
+          document.getElementById('music-player').classList.add('visible');
+          startProgressUpdate();
+        }).catch(() => {
+          // Fallback: show player so user can tap play manually
+          document.getElementById('music-player').classList.add('visible');
+          document.getElementById('music-play-btn').textContent = '▶';
+        });
+      } else {
+        document.getElementById('music-player').classList.add('visible');
+        document.getElementById('music-play-btn').textContent = '⏸';
+        startProgressUpdate();
+      }
+
+      // Animate photo frames
+      document.querySelectorAll('.photo-frame').forEach((f, i) => {
         f.style.animation = `slideUp 0.7s ${0.2 + i*0.15}s ease forwards`;
       });
 
-      // Animate love letter in
+      // Animate love letter
       setTimeout(() => {
-        const letter = document.getElementById('love-letter');
-        letter.style.animation = 'slideUp 1s ease forwards';
+        document.getElementById('love-letter').style.animation = 'slideUp 1s ease forwards';
       }, 1400);
 
-      // Start floating hearts
       startFloatingHearts();
     }, 800);
   }
@@ -959,33 +1006,49 @@
       const h = document.createElement('div');
       h.className = 'float-heart';
       h.innerHTML = ['♥','💕','💖','🌹','✨'][Math.floor(Math.random()*5)];
-      h.style.cssText = `
-        left:${Math.random()*100}%;
-        font-size:${0.8+Math.random()*1.5}rem;
-        animation-duration:${6+Math.random()*8}s;
-        animation-delay:0s;
-        opacity:0;
-      `;
+      h.style.cssText = `left:${Math.random()*100}%;font-size:${0.8+Math.random()*1.5}rem;animation-duration:${6+Math.random()*8}s;animation-delay:0s;opacity:0;`;
       container.appendChild(h);
       setTimeout(() => h.remove(), 15000);
     }, 600);
   }
 
-  // Resize canvas on window resize
   window.addEventListener('resize', () => {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
   });
 
-  // ========== CUSTOMIZATION GUIDE ==========
-  // To add your wife's name: Change "My Love 💕" in birthday-name div
-  // To add her photo in the heart: Set window.WIFE_PHOTO_URL = "path/to/photo.jpg"
-  // To add gallery photos: Replace the photo-placeholder divs with <img> tags
-  // To customize the love letter: Edit the letter-body section
-  
-  // Example (uncomment and set your photo path):
-  // window.WIFE_PHOTO_URL = "wife-photo.jpg";
-</script>
+  // ========== MUSIC PLAYER CONTROLS ==========
+  let progressInterval;
 
+  function toggleMusic() {
+    const bgMusic = document.getElementById('bg-music');
+    const btn = document.getElementById('music-play-btn');
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => { btn.textContent = '⏸'; startProgressUpdate(); }).catch(()=>{});
+    } else {
+      bgMusic.pause();
+      btn.textContent = '▶';
+      clearInterval(progressInterval);
+    }
+  }
+
+  function seekMusic(val) {
+    const bgMusic = document.getElementById('bg-music');
+    if (bgMusic.duration) bgMusic.currentTime = (val / 100) * bgMusic.duration;
+  }
+
+  function setVolume(val) {
+    document.getElementById('bg-music').volume = val / 100;
+  }
+
+  function startProgressUpdate() {
+    clearInterval(progressInterval);
+    progressInterval = setInterval(() => {
+      const bgMusic = document.getElementById('bg-music');
+      const bar = document.getElementById('music-progress');
+      if (bgMusic.duration) bar.value = (bgMusic.currentTime / bgMusic.duration) * 100;
+    }, 500);
+  }
+</script>
 </body>
 </html>
