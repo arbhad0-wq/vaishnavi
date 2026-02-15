@@ -155,29 +155,37 @@
     justify-content: center;
     pointer-events: none;
     opacity: 0;
+    /* Dark backdrop so the heart stands out beautifully */
+    background: radial-gradient(ellipse at center, #2d0a18 0%, #0d0005 100%);
   }
 
-  .heart-reveal-container {
-    position: relative;
-    width: 100vmin;
-    height: 100vmin;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .big-heart {
-    position: absolute;
-    width: 0;
-    height: 0;
+  /* Heart pops up as a beautiful visible heart shape */
+  #big-heart {
+    /* Size: fit nicely within the screen — min of vw/vh, max 85% of the smaller side */
+    width: min(85vmin, 600px);
+    height: min(78vmin, 550px);
+    /* Pop-in animation */
+    transform: scale(0) rotate(-8deg);
+    opacity: 0;
     transition: none;
-    animation: none;
+    flex-shrink: 0;
   }
 
-  .big-heart svg {
+  #big-heart.pop {
+    animation: heartPopIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes heartPopIn {
+    0%   { transform: scale(0)    rotate(-8deg); opacity: 0; }
+    50%  { transform: scale(1.12) rotate(3deg);  opacity: 1; }
+    70%  { transform: scale(0.95) rotate(-1deg); opacity: 1; }
+    100% { transform: scale(1)    rotate(0deg);  opacity: 1; }
+  }
+
+  #big-heart svg {
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 0 60px #e8396baa);
+    filter: drop-shadow(0 0 40px #e8396bcc) drop-shadow(0 0 80px #e8396b55);
   }
 
   /* ======= PAGE 2 - BIRTHDAY WISH ======= */
@@ -435,11 +443,6 @@
   }
 
   /* Animations */
-  @keyframes expandHeart {
-    0% { width: 120px; height: 110px; opacity: 1; }
-    100% { width: 120vmin; height: 120vmin; opacity: 1; }
-  }
-
   @keyframes popIn {
     0% { opacity: 0; transform: scale(0.3) rotate(-5deg); }
     60% { transform: scale(1.1) rotate(2deg); }
@@ -646,25 +649,58 @@
 
 <!-- ===== HEART REVEAL OVERLAY ===== -->
 <div id="heart-reveal">
-  <div class="heart-reveal-container">
-    <div class="big-heart" id="big-heart">
-      <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="bhg" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#f05080"/>
-            <stop offset="100%" stop-color="#7b0025"/>
-          </radialGradient>
-          <clipPath id="heartClip">
-            <path d="M50 82 C50 82 8 52 8 28 C8 12 20 3 33 6 C40 8 46 14 50 20 C54 14 60 8 67 6 C80 3 92 12 92 28 C92 52 50 82 50 82Z"/>
-          </clipPath>
-        </defs>
-        <path id="heart-shape" d="M50 82 C50 82 8 52 8 28 C8 12 20 3 33 6 C40 8 46 14 50 20 C54 14 60 8 67 6 C80 3 92 12 92 28 C92 52 50 82 50 82Z" fill="url(#bhg)"/>
-        <g clip-path="url(#heartClip)">
-          <image id="reveal-photo-img" x="5" y="5" width="90" height="85" preserveAspectRatio="xMidYMid slice" href="photo6.jpeg"/>
-        </g>
-        <path d="M50 75 C50 75 14 50 14 29 C14 16 24 9 35 12 C41 14 47 20 50 26 C53 20 59 14 65 12 C76 9 86 16 86 29 C86 50 50 75 50 75Z" fill="#ff6090" opacity="0.15"/>
-      </svg>
-    </div>
+  <div id="big-heart">
+    <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="bhg" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#f05080"/>
+          <stop offset="100%" stop-color="#7b0025"/>
+        </radialGradient>
+
+        <!-- clipPath exactly matches the heart path in the same viewBox coordinates -->
+        <clipPath id="heartClip">
+          <path d="M100 168
+            C100 168  16 107  16  57
+            C16   24  40   6  66  12
+            C80   16  92  28 100  40
+            C108  28 120  16 134  12
+            C160   6 184  24 184  57
+            C184 107 100 168 100 168Z"/>
+        </clipPath>
+      </defs>
+
+      <!-- Heart background fill (visible around photo edges / if photo missing) -->
+      <path d="M100 168
+        C100 168  16 107  16  57
+        C16   24  40   6  66  12
+        C80   16  92  28 100  40
+        C108  28 120  16 134  12
+        C160   6 184  24 184  57
+        C184 107 100 168 100 168Z"
+        fill="url(#bhg)"/>
+
+      <!-- Photo perfectly clipped to heart shape -->
+      <image
+        href="photo6.jpeg"
+        x="16" y="6"
+        width="168" height="162"
+        preserveAspectRatio="xMidYMid slice"
+        clip-path="url(#heartClip)"
+      />
+
+      <!-- Soft inner glow / highlight overlay -->
+      <path d="M100 155
+        C100 155  28  98  28  58
+        C28   30  48  14  70  20
+        C82   24  94  36 100  46
+        C106  36 118  24 130  20
+        C152  14 172  30 172  58
+        C172  98 100 155 100 155Z"
+        fill="white" opacity="0.07"/>
+
+      <!-- Top shine -->
+      <ellipse cx="72" cy="42" rx="18" ry="10" fill="white" opacity="0.10" transform="rotate(-30 72 42)"/>
+    </svg>
   </div>
 </div>
 
@@ -777,13 +813,10 @@
   }
 
   // ========== AUDIO CONTEXT (unlocked on first tap) ==========
-  let audioCtx = null;
   let bgMusicUnlocked = false;
 
-  // Pre-unlock the bg-music audio element on the very first user gesture (the heart tap)
   function unlockAudio() {
     const bgMusic = document.getElementById('bg-music');
-    // Calling play() then immediately pausing "unlocks" the element for future calls
     if (!bgMusicUnlocked) {
       bgMusicUnlocked = true;
       bgMusic.volume = 0;
@@ -799,6 +832,7 @@
   }
 
   // ========== BIRTHDAY SONG (Web Audio API) ==========
+  let audioCtx = null;
   let songTimeout;
 
   function playBirthdaySong(onEnd) {
@@ -890,44 +924,41 @@
     if (revealed) return;
     revealed = true;
 
-    // *** CRITICAL: unlock bg-music on this user gesture ***
     unlockAudio();
-
-    // Play birthday song; when it ends → show love page with music
     try { playBirthdaySong(showLovePage); } catch(e) { setTimeout(showLovePage, 100); }
 
     const landing = document.getElementById('page-landing');
     const revealEl = document.getElementById('heart-reveal');
     const bigHeart = document.getElementById('big-heart');
 
+    // Fade out landing page
     landing.style.transition = 'opacity 0.4s ease';
     landing.style.opacity = '0';
 
     setTimeout(() => {
       landing.style.display = 'none';
+
+      // Show the dark backdrop with the centered heart
+      revealEl.style.transition = 'opacity 0.3s ease';
       revealEl.style.opacity = '1';
-      revealEl.style.pointerEvents = 'none';
 
-      bigHeart.style.width = '120px';
-      bigHeart.style.height = '110px';
-      bigHeart.style.transition = 'width 1.4s cubic-bezier(0.22,1,0.36,1), height 1.4s cubic-bezier(0.22,1,0.36,1)';
-
+      // Trigger the heart pop-in animation
       setTimeout(() => {
-        bigHeart.style.width = '140vmax';
-        bigHeart.style.height = '140vmax';
+        bigHeart.classList.add('pop');
+      }, 150);
 
+      // After heart is shown, transition to birthday page
+      setTimeout(() => {
+        showBirthdayPage();
+        launchConfetti();
+
+        // Fade out the heart overlay
         setTimeout(() => {
-          setTimeout(() => {
-            showBirthdayPage();
-            launchConfetti();
+          revealEl.style.transition = 'opacity 1s ease';
+          revealEl.style.opacity = '0';
+        }, 1500);
+      }, 1400);
 
-            setTimeout(() => {
-              revealEl.style.transition = 'opacity 0.8s ease';
-              revealEl.style.opacity = '0';
-            }, 1200);
-          }, 800);
-        }, 1000);
-      }, 100);
     }, 400);
   }
 
@@ -957,14 +988,12 @@
       lpage.style.pointerEvents = 'auto';
       lpage.style.transition = 'opacity 1.2s ease';
 
-      // *** Play the background music immediately — already unlocked above ***
       bgMusic.volume = 0;
       bgMusic.currentTime = 0;
 
       const playPromise = bgMusic.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
-          // Fade volume in gently
           let vol = 0;
           const fadeIn = setInterval(() => {
             vol = Math.min(vol + 0.02, 0.7);
@@ -976,7 +1005,6 @@
           document.getElementById('music-player').classList.add('visible');
           startProgressUpdate();
         }).catch(() => {
-          // Fallback: show player so user can tap play manually
           document.getElementById('music-player').classList.add('visible');
           document.getElementById('music-play-btn').textContent = '▶';
         });
@@ -986,12 +1014,10 @@
         startProgressUpdate();
       }
 
-      // Animate photo frames
       document.querySelectorAll('.photo-frame').forEach((f, i) => {
         f.style.animation = `slideUp 0.7s ${0.2 + i*0.15}s ease forwards`;
       });
 
-      // Animate love letter
       setTimeout(() => {
         document.getElementById('love-letter').style.animation = 'slideUp 1s ease forwards';
       }, 1400);
